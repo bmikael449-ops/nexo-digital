@@ -1,3 +1,4 @@
+```tsx
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import {
@@ -59,6 +60,7 @@ const navigation = [
   { href: "#bonus", label: "Bônus" },
   { href: "#duvidas", label: "Dúvidas" },
 ];
+
 const faqs = [
   [
     "O que é o Combão de Resumos?",
@@ -93,6 +95,7 @@ const faqs = [
 function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [allSubjects, setAllSubjects] = useState(false);
+
   return (
     <>
       <div className="announcement">
@@ -100,6 +103,7 @@ function Index() {
         <span>Seu próximo capítulo começa com uma boa preparação.</span>
         <span className="announcement-note">Mais organização. Mais foco.</span>
       </div>
+
       <header className="site-header">
         <div className="container header-inner">
           <a href="#inicio" className="brand" aria-label="Combão de Resumos, início">
@@ -110,6 +114,7 @@ function Index() {
               combão<span className="brand-caption">RESUMOS PARA CONCURSOS</span>
             </span>
           </a>
+
           <nav className="desktop-nav" aria-label="Navegação principal">
             {navigation.map((item) => (
               <a key={item.href} href={item.href}>
@@ -117,6 +122,7 @@ function Index() {
               </a>
             ))}
           </nav>
+
           <div className="header-actions">
             <PurchaseButton className="header-purchase">Quero o Combão</PurchaseButton>
             <Button
@@ -131,6 +137,7 @@ function Index() {
             </Button>
           </div>
         </div>
+
         {menuOpen && (
           <nav className="mobile-nav" aria-label="Navegação mobile">
             {navigation.map((item) => (
@@ -142,6 +149,7 @@ function Index() {
           </nav>
         )}
       </header>
+
       <main>
         <section className="hero" id="inicio">
           <img
@@ -198,6 +206,7 @@ function Index() {
             </span>
           </div>
         </section>
+
         <div className="facts-strip">
           <div className="container facts-inner">
             {[
@@ -253,6 +262,7 @@ function Index() {
               </a>
             </div>
           </div>
+
           <div className="container pain-grid">
             {[
               {
@@ -291,6 +301,7 @@ function Index() {
               </h2>
               <p>Seu esforço continua essencial. O material certo ajuda a dar direção a ele.</p>
             </div>
+
             <div className="benefits-grid">
               {[
                 {
@@ -323,6 +334,7 @@ function Index() {
                 </article>
               ))}
             </div>
+
             <div className="center-cta">
               <PurchaseButton>Quero organizar meus estudos</PurchaseButton>
             </div>
@@ -346,6 +358,7 @@ function Index() {
                 Sempre confira os conteúdos exigidos no seu edital.
               </p>
             </div>
+
             <div className="subjects-grid">
               {subjectGroups.map((group, i) => (
                 <article className="subject-card" key={group.name}>
@@ -378,6 +391,7 @@ function Index() {
                 </article>
               ))}
             </div>
+
             <div className="subject-actions">
               <Button
                 variant="outline"
@@ -421,6 +435,7 @@ function Index() {
               </ul>
               <PurchaseButton>Quero conhecer o material</PurchaseButton>
             </div>
+
             <div className="material-gallery">
               <span className="gallery-label">PÁGINAS REAIS · DIREITO ADMINISTRATIVO</span>
               {[
@@ -455,6 +470,7 @@ function Index() {
               <h2>O estudo não termina no resumo.</h2>
               <p>Quatro bônus divulgados pelo produtor para acompanhar seu acesso.</p>
             </div>
+
             <div className="bonus-grid">
               {bonuses.map((bonus, i) => (
                 <article className="bonus-item" key={bonus.title}>
@@ -470,6 +486,7 @@ function Index() {
                 </article>
               ))}
             </div>
+
             <div className="center-cta">
               <PurchaseButton>Quero o Combão com os bônus</PurchaseButton>
               <p className="fine-print">Confira a disponibilidade atual dos bônus no checkout.</p>
@@ -503,6 +520,7 @@ function Index() {
                 Sem promessas de aprovação. Com foco em apoiar sua jornada.
               </p>
             </div>
+
             <div className="offer-card">
               <span className="offer-badge">
                 <Sparkles size={14} /> SEU PRÓXIMO PASSO
@@ -552,6 +570,7 @@ function Index() {
               </p>
               <ShieldCheck className="faq-symbol" />
             </div>
+
             <div className="faq-list">
               {faqs.map(([question, answer]) => (
                 <details key={question}>
@@ -565,6 +584,7 @@ function Index() {
             </div>
           </div>
         </section>
+
         <section className="final-section">
           <div className="container">
             <div className="eyebrow">UM PASSO DE CADA VEZ. COM MAIS FOCO.</div>
@@ -580,7 +600,52 @@ function Index() {
             </div>
           </div>
         </section>
+
+        {/* VÍDEO NO FINAL DA PÁGINA */}
+        <section
+          className="section"
+          id="video-final"
+          style={{ background: "#101014", padding: "64px 20px" }}
+        >
+          <div className="container" style={{ textAlign: "center" }}>
+            <div className="eyebrow">CONHEÇA MAIS</div>
+            <h2 style={{ marginBottom: "16px" }}>Assista ao vídeo</h2>
+            <p style={{ margin: "0 auto 28px", maxWidth: "620px" }}>
+              Confira o conteúdo em vídeo e conheça mais sobre o universo dos concursos.
+            </p>
+
+            <div
+              style={{
+                maxWidth: "430px",
+                margin: "0 auto",
+                overflow: "hidden",
+                borderRadius: "16px",
+                background: "#000",
+                boxShadow: "0 20px 60px rgba(0,0,0,0.35)",
+              }}
+            >
+              <video
+                controls
+                playsInline
+                preload="metadata"
+                style={{ width: "100%", display: "block" }}
+              >
+                <source
+                  src="/SaveClip.App_AQMkUoruerHJcDvFLx_eTINUp7eF4BNvtCFgPj1G8PBEpbbiYtScJW0_YXnEwLXRYKtDmTyGSYNM3DRxcCG-5NkTlKNAOq4zxmMZlIo.mp4"
+                  type="video/mp4"
+                />
+                Seu navegador não suporta a reprodução de vídeo.
+              </video>
+            </div>
+
+            <p style={{ fontSize: "13px", marginTop: "18px", opacity: 0.7 }}>
+              Conteúdo em vídeo. Este material não representa necessariamente um depoimento sobre
+              o Combão de Resumos.
+            </p>
+          </div>
+        </section>
       </main>
+
       <footer className="site-footer">
         <div className="container">
           <div className="footer-top">
@@ -596,6 +661,7 @@ function Index() {
               Voltar ao início <ArrowUpRightIcon />
             </a>
           </div>
+
           <div className="footer-bottom">
             <p>
               <strong>Divulgação por afiliado.</strong> Esta é uma página independente de divulgação
@@ -619,3 +685,4 @@ function Index() {
 function ArrowUpRightIcon() {
   return <ArrowRight size={16} className="-rotate-45" />;
 }
+```
